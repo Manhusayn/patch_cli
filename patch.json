@@ -1,0 +1,32 @@
+{
+    "replace_class_methods": [
+      {
+        "class": "UserManager",
+        "method": "login",
+        "code": "def login(self, user):\n    return user.is_authenticated"
+      }
+    ],
+  
+    "add_class_methods": [
+      {
+        "class": "UserManager",
+        "code": "def logout(self, user):\n    user.session = None"
+      }
+    ],
+  
+    "replace_functions": [
+      {
+        "name": "main",
+        "code": "def main():\n    print('patched safely')"
+      }
+    ],
+  
+    "line_replace": [
+      {
+        "anchor": "print('DEBUG MODE')",
+        "old": "print('DEBUG MODE')",
+        "new": "print('PRODUCTION MODE')"
+      }
+    ]
+  }
+  
